@@ -65,23 +65,22 @@ on peut voir que le pod a été terminé proprement, puis le pod repasse en pend
 
 9. Sur quels nœuds se trouvent vos 3 réplicas ? Collez la sortie de `kubectl get pods -l app=site -o wide`.
    ```
-@NergYR ➜ /workspaces/atelier-kubernetes (main) $ kubectl get pods -l app=site -o wide
-NAME                    READY   STATUS              RESTARTS   AGE     IP       NODE               NOMINATED NODE   READINESS GATES
-site-787946db4d-2s8mp   0/1     ContainerCreating   0          26s     <none>   k3d-lab-agent-0    <none>           <none>
-site-787946db4d-sdmmn   0/1     ContainerCreating   0          2m57s   <none>   k3d-lab-server-0   <none>           <none>
-site-787946db4d-xq6ss   0/1     ContainerCreating   0          26s     <none>   k3d-lab-agent-1    <none>           <none>
+   NAME                   READY   STATUS    RESTARTS   AGE   IP          NODE               NOMINATED NODE   READINESS GATES
+site-75775484b-5nmfq   1/1     Running   0          80s   10.42.0.5   k3d-lab-agent-1    <none>           <none>
+site-75775484b-8kt72   1/1     Running   0          18s   10.42.1.6   k3d-lab-server-0   <none>           <none>
+site-75775484b-qj7vk   1/1     Running   0          18s   10.42.2.7   k3d-lab-agent-0    <none>           <none>
    ```
 10. Avec l'image `nginx:9.99`, quel statut avait le pod ? Quelle commande vous a donné la cause ?
-    >
+    >ImagePullBackOff, kubectl get pods -l app=site, kubectl describe pod site-fc576997-6wvmc 
 11. Pendant la panne, le site restait-il accessible ? Pourquoi ?
-    >
+    >oui car il y avait 3 replicas qui ne sont pas éteint tant que le nouveau était pas up et fonctionnel
 
 ## Exercice 6 — Portainer & Mario
 
 12. URL publique de votre Mario :
-    >
+    >https://reimagined-space-pancake-pppv9gjj4j4c66v7-8585.app.github.dev/
 13. Retrouvez le Deployment `mario` en ligne de commande. Portainer et `kubectl` parlent-ils au même composant ? Lequel ?
-    >
+    >oui ils parlent tous les 2 a l'API de k3d
 
 ## Bonus (facultatif)
 
